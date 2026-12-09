@@ -44,7 +44,7 @@ The package persists application data, daemon configuration, and instance invent
 | `config`  | `default` uses `config.yaml`; others use `registries/<id>.yaml`                         | The selected file at `/etc/startos/config.yaml`         |
 | `startos` | `registries.json`: internal IDs, ports, enabled state, cached names, and queued renames | Not mounted                                             |
 
-A registry's store includes hosted assets, index, content-addressed icons, administrator grants, signer records, and trust proposals. The default registry retains the volume root and original network host. No application data is moved during updates.
+A registry's store includes hosted assets, index, content-addressed icons, administrator grants, signer records, and trust proposals. The default registry retains the volume root and original network host. The package does not relocate application data; each daemon migrates its own store on startup.
 
 Disabling or removing a registry retains its data, configuration, port assignment, and host settings. Its named entry remains in Manage Registries; enabling it reuses those resources without exposing its internal ID. Disabled registry data remains in backups and consumes disk space.
 
@@ -61,7 +61,7 @@ Registry names remain in the upstream store. Manage Registries uses the inventor
 
 The package enforces the listener address and data directory. `registry-hostname` is rebuilt from that registry's enabled non-local interface addresses, never appended. A change restarts only the matching daemon because signed requests are validated against the hostname list read at startup.
 
-The optional `tor-proxy` is written as a SOCKS URL even when Tor is absent; the bridge lookup's fallback port keeps the address stable across Tor installation changes. With no proxy running, outbound requests through it fail normally. Extra upstream settings such as `startwrt: true` survive file-model writes; restart the service after hand-editing such settings.
+The package writes `tor-proxy` as a SOCKS URL over the host bridge even when Tor is absent. Installing or removing Tor on the fallback port does not restart any registry; a change in the effective port does. With no proxy running, outbound requests through it fail normally. Extra upstream settings such as `startwrt: true` survive file-model writes; restart the service after hand-editing such settings.
 
 Published metadata, signers, administrator grants, and trust proposals remain authoritative in the daemon's store. Only names have the explicit cache/queue described above; icon, description, and permission actions read and write the live store directly.
 
@@ -80,7 +80,7 @@ Each active registry has an independent API interface on its own MultiHost. The 
 
 The interfaces serve registry RPC, assets, icons, and WebSocket routes. They are unmasked APIs, not hosted browser UIs; opening an interface's root URL redirects to the public Marketplace with that registry selected. Hostnames from one registry are never added to another registry's accepted signing identities.
 
-Catalog indexing is distinct from artifact hosting: `registry package add <file> --url <download-url>` requires a hosted matching `.s9pk` and does not upload the local file. The optional `s9pk publish` helper uploads to configured S3 storage before indexing. Signing identities and permissions alone do not supply artifact storage.
+Catalog indexing is distinct from artifact hosting: `registry package add` requires a hosted archive and does not upload the local file. The optional `s9pk publish` helper uploads to configured S3 storage before indexing. Signing identities and permissions alone do not supply artifact storage.
 
 ## Installation and First-Run Flow
 
