@@ -21,10 +21,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting StartOS Registry!'))
 
   // start-registryd's outbound Tor SOCKS proxy over the bridge. The bridge
-  // address only changes on tor install/uninstall/port-change, and the 9050
-  // fallback keeps it constant while tor is absent, so this .const() never
-  // restarts the registry on tor churn. A dead proxy just connection-refuses,
-  // which the registry tolerates.
+  // address only changes on tor install/uninstall/port-change: tor's binding
+  // resolves to startos.internal:<port> and the 9050 fallback to the OS IP.
+  // A dead proxy just connection-refuses, which the registry tolerates.
   const torProxy = await sdk.host
     .getBridgeAddress(effects, {
       packageId: 'tor',
@@ -65,13 +64,13 @@ export const main = sdk.setupMain(async ({ effects }) => {
           { imageId: 'startos-registry', sharedRun: true },
           sdk.Mounts.of()
             .mountVolume({
-              volumeId: 'main',
+              volume: sdk.volumes.main,
               subpath: registryDataPath(registry.id),
               mountpoint,
               readonly: false,
             })
             .mountVolume({
-              volumeId: 'config',
+              volume: sdk.volumes.config,
               subpath: registryConfigPath(registry.id),
               mountpoint: '/etc/startos/config.yaml',
               readonly: false,
