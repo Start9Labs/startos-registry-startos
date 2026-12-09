@@ -1,4 +1,4 @@
-import { Daemons } from '@start9labs/start-sdk'
+import { Daemons, utils } from '@start9labs/start-sdk'
 import { socksHostId, socksPort } from 'tor-startos/startos/utils'
 import { configYaml } from './fileModels/config.yaml'
 import {
@@ -20,18 +20,18 @@ import {
 export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting StartOS Registry!'))
 
-  // start-registryd's outbound Tor SOCKS proxy over the bridge. The bridge
-  // address only changes on tor install/uninstall/port-change: tor's binding
-  // resolves to startos.internal:<port> and the 9050 fallback to the OS IP.
-  // A dead proxy just connection-refuses, which the registry tolerates.
-  const torProxy = await sdk.host
-    .getBridgeAddress(effects, {
-      packageId: 'tor',
-      hostId: socksHostId,
-      internalPort: socksPort,
-      fallbackPort: socksPort,
-    })
-    .const()
+  // Installing or removing Tor on the fallback port leaves daemons running.
+  const torProxy = await utils.Watchable.combine(
+    effects,
+    [
+      sdk.host.getBridgeAddress(effects, {
+        packageId: 'tor',
+        hostId: socksHostId,
+        internalPort: socksPort,
+      }),
+    ],
+    ([address]) => `socks5h://${address ?? `startos.internal:${socksPort}`}`,
+  ).const()
 
   return sdk.Daemons.dynamic(effects, async ({ effects }) => {
     const registries =
@@ -47,8 +47,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     let daemons: Daemons<typeof manifest, string> = sdk.Daemons.of(effects)
     for (const registry of registries) {
       const config = configYaml(registry)
-      // start-registryd parses tor-proxy as a URL; the bridge address is bare host:port.
-      await config.merge(effects, { 'tor-proxy': `socks5h://${torProxy}` })
+      await config.merge(effects, { 'tor-proxy': torProxy })
 
       // start-registryd reads registry-hostname once at startup, so a change has to restart it.
       const hostnames = await config

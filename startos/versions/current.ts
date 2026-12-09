@@ -1,5 +1,10 @@
 import { VersionInfo, IMPOSSIBLE } from '@start9labs/start-sdk'
 
+const upstreamReleaseUrl =
+  'https://github.com/Start9Labs/start-technologies/releases/tag/start-registry%2Fv1.7.0'
+const privatePublishingUrl =
+  'https://github.com/Start9Labs/start-technologies/blob/start-registry/v1.7.0/projects/start-registry/README.md#private-packages'
+
 export const current = VersionInfo.of({
   version: '1.7.0:0',
   releaseNotes: {
@@ -7,7 +12,8 @@ export const current = VersionInfo.of({
 
 **Before updating**
 
-- Package privacy is now set per published version instead of per package. Updating deletes every version of a package marked private; keep those s9pk files so you can republish them as private versions with an updated start-cli.
+- **Back up the service before updating.** On its first start, each updated registry removes every version of previously private packages from its catalog and discards the old reader lists. The migration does not delete externally hosted files. Save every affected .s9pk and record each package’s allowed reader keys before updating.
+- Privacy now applies to each .s9pk. Use start-cli 3.0.0 or later to [republish encrypted archives and grant access to their readers](${privatePublishingUrl}). StartOS 0.4.2.x clients cannot install the encrypted archives.
 
 **Security**
 
@@ -23,12 +29,13 @@ export const current = VersionInfo.of({
 
 - A public registry behind an HTTPS reverse proxy opens correctly in the marketplace.
 
-[Full release notes](https://github.com/Start9Labs/start-technologies/releases/tag/start-registry%2Fv1.7.0)`,
+[Full release notes](${upstreamReleaseUrl})`,
     es_ES: `Actualiza StartOS Registry a 1.7.0.
 
 **Antes de actualizar**
 
-- La privacidad de los paquetes ahora se define por versión publicada en lugar de por paquete. Al actualizar se eliminan todas las versiones de un paquete marcado como privado; conserve esos archivos s9pk para volver a publicarlos como versiones privadas con un start-cli actualizado.
+- **Haga una copia de seguridad del servicio antes de actualizar.** En su primer arranque, cada registro actualizado quita de su catálogo todas las versiones de los paquetes que eran privados y descarta las listas antiguas de lectores. La migración no borra los archivos alojados externamente. Guarde cada .s9pk afectado y anote las claves de lector autorizadas para cada paquete antes de actualizar.
+- La privacidad ahora se aplica a cada .s9pk. Use start-cli 3.0.0 o posterior para [volver a publicar los archivos cifrados y conceder acceso a sus lectores](${privatePublishingUrl}). Los clientes con StartOS 0.4.2.x no pueden instalar esos archivos cifrados.
 
 **Seguridad**
 
@@ -44,12 +51,13 @@ export const current = VersionInfo.of({
 
 - Un registro público detrás de un proxy inverso HTTPS se abre correctamente en el marketplace.
 
-[Notas completas de la versión](https://github.com/Start9Labs/start-technologies/releases/tag/start-registry%2Fv1.7.0)`,
+[Notas completas de la versión](${upstreamReleaseUrl})`,
     de_DE: `Aktualisiert StartOS Registry auf 1.7.0.
 
 **Vor dem Update**
 
-- Die Privatsphäre von Paketen wird jetzt pro veröffentlichter Version statt pro Paket festgelegt. Das Update löscht alle Versionen eines als privat markierten Pakets; behalten Sie diese s9pk-Dateien, um sie mit einem aktuellen start-cli als private Versionen erneut zu veröffentlichen.
+- **Erstellen Sie vor dem Update eine Sicherung des Dienstes.** Beim ersten Start entfernt jede aktualisierte Registry alle Versionen bisher privater Pakete aus ihrem Katalog und verwirft die bisherigen Leserlisten. Die Migration löscht keine extern gehosteten Dateien. Speichern Sie vor dem Update jede betroffene .s9pk-Datei und notieren Sie die berechtigten Leserschlüssel für jedes Paket.
+- Die Sichtbarkeit wird jetzt pro .s9pk festgelegt. Verwenden Sie start-cli ab Version 3.0.0, um [Archive verschlüsselt neu zu veröffentlichen und ihren Lesern Zugriff zu gewähren](${privatePublishingUrl}). Clients mit StartOS 0.4.2.x können diese verschlüsselten Archive nicht installieren.
 
 **Sicherheit**
 
@@ -65,12 +73,13 @@ export const current = VersionInfo.of({
 
 - Eine öffentliche Registry hinter einem HTTPS-Reverse-Proxy öffnet sich im Marketplace korrekt.
 
-[Vollständige Versionshinweise](https://github.com/Start9Labs/start-technologies/releases/tag/start-registry%2Fv1.7.0)`,
+[Vollständige Versionshinweise](${upstreamReleaseUrl})`,
     pl_PL: `Aktualizuje StartOS Registry do wersji 1.7.0.
 
 **Przed aktualizacją**
 
-- Prywatność pakietów ustawia się teraz dla każdej opublikowanej wersji zamiast dla całego pakietu. Aktualizacja usuwa wszystkie wersje pakietu oznaczonego jako prywatny; zachowaj te pliki s9pk, aby ponownie opublikować je jako wersje prywatne za pomocą zaktualizowanego start-cli.
+- **Przed aktualizacją utwórz kopię zapasową usługi.** Przy pierwszym uruchomieniu każdy zaktualizowany rejestr usuwa z katalogu wszystkie wersje dotychczas prywatnych pakietów oraz ich dotychczasowe listy czytelników. Migracja nie usuwa plików przechowywanych na zewnętrznych serwerach. Przed aktualizacją zachowaj każdy plik .s9pk objęty zmianą i zapisz klucze uprawnionych czytelników każdego pakietu.
+- Prywatność ustawia się teraz dla każdego pliku .s9pk. Użyj start-cli w wersji 3.0.0 lub nowszej, aby [ponownie opublikować zaszyfrowane pliki i przyznać dostęp czytelnikom](${privatePublishingUrl}). Klienci z systemem StartOS 0.4.2.x nie mogą instalować tych zaszyfrowanych plików.
 
 **Bezpieczeństwo**
 
@@ -86,12 +95,13 @@ export const current = VersionInfo.of({
 
 - Publiczny rejestr za odwrotnym proxy HTTPS otwiera się poprawnie w marketplace.
 
-[Pełne informacje o wydaniu](https://github.com/Start9Labs/start-technologies/releases/tag/start-registry%2Fv1.7.0)`,
+[Pełne informacje o wydaniu](${upstreamReleaseUrl})`,
     fr_FR: `Met à jour StartOS Registry vers la version 1.7.0.
 
 **Avant la mise à jour**
 
-- La confidentialité des paquets se définit désormais par version publiée plutôt que par paquet. La mise à jour supprime toutes les versions d’un paquet marqué privé ; conservez ces fichiers s9pk pour les republier comme versions privées avec un start-cli à jour.
+- **Sauvegardez le service avant la mise à jour.** À son premier démarrage, chaque registre mis à jour retire de son catalogue toutes les versions des paquets auparavant privés et supprime les anciennes listes de lecteurs. La migration ne supprime pas les fichiers hébergés à l’extérieur du registre. Conservez chaque fichier .s9pk concerné et notez les clés des lecteurs autorisés pour chaque paquet avant la mise à jour.
+- La confidentialité se définit désormais pour chaque fichier .s9pk. Utilisez start-cli 3.0.0 ou une version ultérieure pour [republier les archives chiffrées et autoriser leurs lecteurs](${privatePublishingUrl}). Les clients sous StartOS 0.4.2.x ne peuvent pas installer ces archives chiffrées.
 
 **Sécurité**
 
@@ -107,7 +117,7 @@ export const current = VersionInfo.of({
 
 - Un registre public derrière un proxy inverse HTTPS s’ouvre correctement dans le marketplace.
 
-[Notes de version complètes](https://github.com/Start9Labs/start-technologies/releases/tag/start-registry%2Fv1.7.0)`,
+[Notes de version complètes](${upstreamReleaseUrl})`,
   },
   migrations: {
     up: async () => {},
