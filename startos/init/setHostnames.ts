@@ -12,16 +12,16 @@ export const setHostnames = sdk.setupOnInit(async (effects) => {
   for (const registry of registries) {
     const hostnames = await sdk.host
       .getOwn(effects, registryHostId(registry.id), (host) => {
-        const iface = Object.values(host?.bindings ?? {})
-          .flatMap((b) => Object.values(b.interfaces))
-          .find((i) => i.id === registryInterfaceId(registry.id))
-        return [
-          ...new Set(
-            iface?.addressInfo.nonLocal
-              .format('hostname-info')
-              .map((h) => h.hostname) ?? [],
-          ),
-        ].sort()
+        const iface =
+          host?.bindings[registry.port]?.interfaces[
+            registryInterfaceId(registry.id)
+          ]
+        if (!iface) return []
+        const { nonLocal, bridge } = iface.addressInfo
+        const names = [...nonLocal.hostnames, ...bridge.hostnames].map(
+          ({ hostname }) => hostname,
+        )
+        return [...new Set(names)].sort()
       })
       .const()
     await configYaml(registry).merge(effects, {
